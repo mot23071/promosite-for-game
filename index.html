@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrench Punk: Gear Shift | Official Promo Site</title>
+    <style>
+        /* Base Reset & Industrial Theme Variables */
+        :root {
+            --bg-color: #121214;
+            --surface-color: #1a1a1e;
+            --surface-accent: #26262b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-orange: #ff5500;
+            --accent-glow: rgba(255, 85, 0, 0.2);
+            --font-stack: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Components */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-orange);
+            border: 2px solid var(--accent-orange);
+            padding: 12px 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-orange);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .btn-filled {
+            background-color: var(--accent-orange);
+            color: var(--bg-color);
+        }
+
+        .btn-filled:hover {
+            background-color: #e04b00;
+            border-color: #e04b00;
+        }
+
+        /* Hero Section */
+        header {
+            padding: 100px 0 60px 0;
+            text-align: center;
+            border-bottom: 2px dashed var(--surface-accent);
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,85,0,0.03) 0%, rgba(0,0,0,0) 100%);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px var(--accent-orange);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 2px;
+            background: var(--accent-orange);
+            margin: 8px auto 0 auto;
+        }
+
+        .about-section p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 60px 0;
+            background-color: var(--surface-color);
+            border-top: 2px solid var(--surface-accent);
+            border-bottom: 2px solid var(--surface-accent);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-color);
+            padding: 30px;
+            border-left: 4px solid var(--accent-orange);
+            transition: transform 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            text-transform: uppercase;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Sectors Section */
+        .sectors-section {
+            padding: 80px 0;
+        }
+
+        .sector-list {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sector-item {
+            background-color: var(--surface-color);
+            padding: 25px;
+            border: 1px solid var(--surface-accent);
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .sector-num {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-orange);
+            font-family: monospace;
+            line-height: 1;
+        }
+
+        .sector-info h3 {
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .sector-info p {
+            color: var(--text-muted);
+        }
+
+        .sector-item.locked {
+            opacity: 0.5;
+            border: 1px dashed var(--surface-accent);
+            background: repeating-linear-gradient(
+                45deg,
+                #1a1a1e,
+                #1a1a1e 10px,
+                #16161a 10px,
+                #16161a 20px
+            );
+        }
+
+        .sector-item.locked .sector-num {
+            color: var(--text-muted);
+        }
+
+        /* Threats / Alert Section */
+        .alert-section {
+            padding: 60px 0;
+            background-color: rgba(255, 85, 0, 0.03);
+            border: 1px dashed var(--accent-orange);
+            border-left: 8px solid var(--accent-orange);
+            margin: 40px auto;
+        }
+
+        .alert-box {
+            padding: 0 20px;
+        }
+
+        .alert-title {
+            color: var(--accent-orange);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Footer / Discord Section */
+        footer {
+            padding: 80px 0 40px 0;
+            text-align: center;
+            border-top: 2px dashed var(--surface-accent);
+        }
+
+        .footer-cta {
+            margin-bottom: 50px;
+        }
+
+        .footer-cta h3 {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .tagline { font-size: 1rem; }
+            .sector-item { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Wrench Punk: Gear Shift</h1>
+            <p class="tagline">Shift Gears. Smash Steel. Survive the Factory Floor.</p>
+            <div class="cta-group">
+                <a href="https://mot23071.github.io/igrulkaprochelovechkaprotivrobotov/" target="_blank" class="btn btn-filled">play now</a>
+                <a href="#" class="btn">buy full version</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="container about-section">
+        <h2>The Mecha-Nightmare is Alive</h2>
+        <p>You aren't supposed to be here, and the factory knows it. <strong>Wrench Punk: Gear Shift</strong> is a high-octane, 2D side-scrolling action-platformer wrapped in a gritty, smoke-filled dieselpunk pixel art aesthetic. Armed with nothing but your wits, agility, and heavy-duty tools, you need to navigate a massive, fully automated industrial labyrinth that wants you crushed, melted, and recycled.</p>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2 style="display: block; text-align: center;">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Brutal 2D Action</h3>
+                    <p>Precision movement meets unforgiving combat. Time your jumps, dodge lethal machinery, and strike back before you get turned into scrap metal.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Dieselpunk Aesthetic</h3>
+                    <p>Thick smoke, glowing pistons, heavy iron, and retro-futuristic machinery come to life in meticulously detailed pixel art visuals.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Gear Up & Fight</h3>
+                    <p>Use your wrench and mechanical tools to dismantle rogue security bots and rogue automation systems that stand in your way.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container sectors-section">
+        <h2 style="display: block; text-align: center;">The Journey: 5 Sectors of Chaos</h2>
+        <div class="sector-list">
+            
+            <div class="sector-item">
+                <div class="sector-num">01</div>
+                <div class="sector-info">
+                    <h3>The Assembly Lines</h3>
+                    <p>Where the metal is forged. Watch your step around conveyor belts, crushing pistons, and basic security drones.</p>
+                </div>
+            </div>
+
+            <div class="sector-item">
+                <div class="sector-num">02</div>
+                <div class="sector-info">
+                    <h3>The Boiler Commons</h3>
+                    <p>It’s getting hot. Navigate exploding steam vents, melting infrastructure, and overheating enemies.</p>
+                </div>
+            </div>
+
+            <div class="sector-item locked">
+                <div class="sector-num">03</div>
+                <div class="sector-info">
+                    <h3>[Sector 03: Locked]</h3>
+                    <p>Data corrupted. High-voltage hazards detected.</p>
+                </div>
+            </div>
+
+            <div class="sector-item locked">
+                <div class="sector-num">04</div>
+                <div class="sector-info">
+                    <h3>[Sector 04: Locked]</h3>
+                    <p>Data corrupted. Heavy automated defense systems active.</p>
+                </div>
+            </div>
+
+            <div class="sector-item">
+                <div class="sector-num">05</div>
+                <div class="sector-info">
+                    <h3>The Core Control</h3>
+                    <p>The heart of the machine. Kill everything, shut down the system, and secure your escape.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="alert-section">
+            <div class="alert-box">
+                <div class="alert-title">⚠️ System Alert: Rogue Entities Detected</div>
+                <p style="color: var(--text-muted);">From fast-moving scrap-bots to heavily armored heavy-lifters, every enemy has a pattern. Learn their weaknesses, track their combat logic, and smash them before they smash you.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-cta">
+                <h3>Ready to Shift Gears?</h3>
+                <a href="#" class="btn btn-filled">Join the Discord Community</a>
+            </div>
+            <p class="copyright">© 2026 Wrench Punk Project. All Machinery Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
